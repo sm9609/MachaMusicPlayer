@@ -1,6 +1,6 @@
 export type track = {
   id: number;
-  title?: string;
+  title: string;
   type: string;
   src: string;
 };

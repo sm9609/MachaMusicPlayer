@@ -21,7 +21,7 @@ export default function AudioPlayer({
   useEffect(() => {
     if (audioRef.current) {
       isPlaying ? audioRef.current.play() : audioRef.current.pause();
-      audioRef.current.volume = volume;
+      audioRef.current.volume = volume / 100;
     }
   }, [isPlaying, volume]);
 
