@@ -1,4 +1,4 @@
-import {useState, type ReactEventHandler} from 'react'
+import {type ReactEventHandler} from 'react'
 
 interface PlayerControlsProps {
   onPause: ReactEventHandler
