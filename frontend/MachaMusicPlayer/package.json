@@ -4,10 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "npm-run-all --parallel client server",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "client": "vite",
     "server": "cross-env HOST=127.0.0.1 PORT=5000 node server/main.js"
   },
   "dependencies": {

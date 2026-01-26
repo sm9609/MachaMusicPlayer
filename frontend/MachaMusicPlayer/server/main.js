@@ -6,12 +6,12 @@ dotenv.config();
 
 const app = express();
 
-const spotify_client_id = process.env.VITE_SPOTIFY_CLIENT_ID || process.env.SPOTIFY_CLIENT_ID;
-const spotify_client_secret = process.env.VITE_SPOTIFY_CLIENT_SECRET || process.env.SPOTIFY_CLIENT_SECRET;
+const spotify_client_id = process.env.VITE_SPOTIFY_CLIENT_ID;
+const spotify_client_secret = process.env.VITE_SPOTIFY_CLIENT_SECRET;
 
-const PORT = process.env.PORT || 5000;
+const PORT = 5000;
 
-let access_token = ''; // will be set after successful auth exchange
+let access_token = '';
 
 app.listen(PORT, () => {
   console.log(`Listening at http://127.0.0.1:${PORT}`);
@@ -71,7 +71,6 @@ app.get('/callback', (req, res) => {
       grant_type: 'authorization_code'
     },
     headers: {
-      // use the actual secret here when constructing the Basic auth header
       'Authorization': 'Basic ' + Buffer.from(spotify_client_id + ':' + spotify_client_secret).toString('base64'),
       'Content-Type' : 'application/x-www-form-urlencoded'
     },
@@ -83,7 +82,6 @@ app.get('/callback', (req, res) => {
   request.post(authOptions, function(error, response, body) {
     if (!error && response.statusCode === 200) {
       access_token = body.access_token;
-      // redirect to the frontend app (not backend root)
       res.redirect('http://localhost:5173');
       return;
     }
