@@ -35,6 +35,7 @@ function WebPlayback(props: { token: string | null }) {
     const [is_active, setActive] = useState<boolean>(false);
     const playerRef = useRef<SpotifyPlayer | null>(null);
     const [current_track, setTrack] = useState<Track>(emptyTrack);
+    const [volume, setVolume] = useState<number>(50);
 
     useEffect(() => {
         if (!props.token) return;
@@ -181,6 +182,11 @@ function WebPlayback(props: { token: string | null }) {
                                 &gt;&gt;
                             </button>
                         </div>
+                        <input type="range" min="0" max="100" className="volume-slider" value={volume} onChange={async (e) => {
+                            const volume = Number(e.target.value);
+                            setVolume(volume);
+                            await playerRef.current?.setVolume(volume / 100);
+                        }} />
                     </div>
                 </div>
             </>
