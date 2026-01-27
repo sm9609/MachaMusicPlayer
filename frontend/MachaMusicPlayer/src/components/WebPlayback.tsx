@@ -1,3 +1,11 @@
+/**
+ * Web Playback SDK Component
+ * 
+ * Link to docs: 
+ * https://developer.spotify.com/documentation/web-playback-sdk
+ * 
+ */
+
 import { useState, useEffect, useRef } from 'react';
 import Error from './Error';
 import type { SpotifyPlayer } from '../types/SpotifyPlayer';
