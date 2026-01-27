@@ -18,6 +18,7 @@
 }
 .player-controls button:hover {
   background: #666;
+  border-radius: 10px;
 }
 .player-controls input[type="range"] {
   width: 100px;

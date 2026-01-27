@@ -1,3 +1,7 @@
+/**
+ * Main server file for Spotify authentication using Express.js.
+ * It handles user login, callback processing, and token retrieval.
+ */
 import express from 'express';
 import request from 'request';
 import dotenv from 'dotenv';

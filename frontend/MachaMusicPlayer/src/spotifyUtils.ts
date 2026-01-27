@@ -1,7 +1,14 @@
-// curl cmds for spotify API
-
 import { useQuery } from '@tanstack/react-query'
 
+/**
+ * Tanstack query
+ * 
+ * This function basically gets the access token from spotify using a query, meaning it will only
+ * fetch from the API for it after the staletime has gone by. so instead of sneidng out a fetch every second,
+ * it'll only do it by the staletime interval and save the information in cache until then.
+ * 
+ * @returns A React Query hook that fetches a Spotify access token using client credentials flow.
+ */
 export function useSpotifyAccessToken() {
   return useQuery({
     queryKey: ['spotifyAccessToken'],
@@ -21,6 +28,6 @@ export function useSpotifyAccessToken() {
     console.log('Spotify Access Token:', data.access_token);
     return data.access_token;
     },
-    staleTime: 10 * 100000,
+    staleTime: 10 * 100000, // set to 10 minutes, idk it just fetched every 2 seconds and annoyed me can change later
   })
 }
